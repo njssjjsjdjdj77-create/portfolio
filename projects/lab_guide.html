@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Individual Forensics Lab Guide: Disk Forensics</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 18mm 18mm 20mm 18mm;
+      @bottom-right {
+        content: counter(page) " / " counter(pages);
+        font-family: "Segoe UI", "Calibri", "Arial", sans-serif;
+        font-size: 9pt;
+        color: #6b7280;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: "Segoe UI", "Calibri", "Arial", sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.5;
+      color: #1f2937;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    h1.doc-title {
+      font-size: 21pt;
+      font-weight: 500;
+      color: #111827;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .doc-meta {
+      font-size: 10.5pt;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+
+    .doc-meta strong {
+      color: #111827;
+    }
+
+    h2.section-heading {
+      font-size: 15pt;
+      font-weight: 500;
+      color: #111827;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h3.sub-heading {
+      font-size: 12pt;
+      font-weight: 600;
+      color: #111827;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h4.phase-heading {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #111827;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin-bottom: 8px;
+    }
+
+    ol, ul {
+      padding-left: 22px;
+      margin-bottom: 10px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    .callout-quote {
+      border-left: 3px solid #d1d5db;
+      padding-left: 12px;
+      color: #4b5563;
+      margin: 8px 0 10px 0;
+    }
+
+    .screenshot-note {
+      color: #374151;
+      font-size: 10pt;
+      margin: 6px 0 12px 0;
+    }
+
+    code.inline {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 9.5pt;
+      background-color: #f3f4f6;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: #111827;
+    }
+
+    pre.code-block {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 8.8pt;
+      line-height: 1.42;
+      background-color: #f4f5f7;
+      border: 1px solid #e5e7eb;
+      border-radius: 5px;
+      padding: 10px 12px;
+      margin: 8px 0 10px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      color: #111827;
+    }
+
+    table.lab-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 9.8pt;
+      line-height: 1.4;
+    }
+
+    table.lab-table thead {
+      display: table-header-group;
+    }
+
+    table.lab-table tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    table.lab-table th {
+      background-color: #f3f4f6;
+      color: #111827;
+      font-weight: 600;
+      text-align: left;
+      padding: 7px 10px;
+      border: 1px solid #d1d5db;
+    }
+
+    table.lab-table td {
+      padding: 7px 10px;
+      border: 1px solid #d1d5db;
+      vertical-align: top;
+      text-align: left;
+      color: #1f2937;
+    }
+
+    .col-center {
+      text-align: center !important;
+    }
+
+    .hash-break {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 9pt;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="doc-title">Individual Forensics Lab Guide: Disk Forensics</h1>
+  <div class="doc-meta"><strong>Case 001:</strong> Suspected Employee Flash Drive | Version 1.0 (Pre-Second Team Testing) | December 2026</div>
+  <div class="doc-meta" style="margin-bottom: 14px;"><strong>Prepared By:</strong> [Name] | [Department] | [Date]</div>
+
+  <h2 class="section-heading">1. Lab Idea and Objectives</h2>
+  <p>
+    The lab simulates a small realistic case in digital forensics: a seized removable storage device that must be examined without altering it, proving the integrity of the evidence, and extracting information useful to the investigation. <strong>Disk Forensics</strong> was chosen because it is the most suitable starting point: its tools are free, its results are verifiable, and it covers fundamentals needed by any subsequent track (memory or network).
+  </p>
+  <p>After completing the lab, the trainee can:</p>
+  <ol>
+    <li>Document evidence receipt using a Chain of Custody form.</li>
+    <li>Verify the integrity of the disk image using a hash function (SHA-256) and work on a copy rather than the original.</li>
+    <li>Create a case in Autopsy and add the image as a data source.</li>
+    <li>Recover a deleted file, uncover a file disguised with an incorrect extension, and build an event timeline.</li>
+    <li>Verify the GUI tool's results using command-line tools (Sleuth Kit).</li>
+    <li>Write a short report distinguishing between facts and interpretations.</li>
+  </ol>
+  <p>
+    <strong>NICE Framework Mapping (from Report 1):</strong> The lab trains on Digital Forensics work role tasks such as <code class="inline">T1120</code> (forensically sound duplicates), <code class="inline">T1382</code> (image mounting), <code class="inline">T0173</code> (timeline), <code class="inline">T1510</code> (evidence preservation), and <code class="inline">T1175</code> (chain of custody), and on skills such as <code class="inline">S0589</code>, <code class="inline">S0622</code>, <code class="inline">S0860</code>, <code class="inline">S0866</code>, and <code class="inline">S0608</code>.
+  </p>
+
+  <h2 class="section-heading">2. The Scenario</h2>
+  <div class="callout-quote">
+    All names and data in this scenario are fictional and do not represent any real person or entity.
+  </div>
+  <p>
+    "Nile Digital Solutions" (fictional) sells enterprise solutions. On <strong>November 21, 2026</strong>, building security noticed that sales employee "S.A." plugged a USB flash drive into his work computer after working hours, so they took it from him under a routine procedure with his written consent and handed it over to the Information Security department. Management suspects that he copied an internal work plan document and then deleted it.
+  </p>
+  <p>You are the assigned forensic analyst. Investigation Questions:</p>
+  <ol>
+    <li>What files are on the flash drive, and what are their sizes and timestamps?</li>
+    <li>Is there a deleted file? Can its contents be recovered?</li>
+    <li>Is there a file hiding its true nature with a different extension?</li>
+    <li>When did the key activities occur according to the timeline?</li>
+    <li>How do we prove that the evidence did not change during examination?</li>
+  </ol>
+  <p>
+    <strong>Lab Boundaries:</strong> Does not prove the perpetrator or their intent. It presents only what was found on the media, and the report adheres to that.
+  </p>
+
+  <h2 class="section-heading">3. Lab Environment</h2>
+  <h3 class="sub-heading">3.1 Hardware</h3>
+  <table class="lab-table">
+    <thead>
+      <tr>
+        <th style="width: 30%;">Component</th>
+        <th style="width: 34%;">Suggested Specification</th>
+        <th style="width: 36%;">Purpose</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Host Machine</td>
+        <td>4-core CPU, 16GB RAM, 100GB free space</td>
+        <td>Running tools and the virtual machine</td>
+      </tr>
+      <tr>
+        <td>Ubuntu 22.04 or 24.04 VM (or WSL2)</td>
+        <td>4GB RAM, 30GB disk</td>
+        <td>Preparing the evidence image via script</td>
+      </tr>
+      <tr>
+        <td>Windows 10/11 Analysis Machine (host or VM)</td>
+        <td>8GB RAM</td>
+        <td>Running Autopsy and FTK Imager</td>
+      </tr>
+      <tr>
+        <td>External Drive or Separate Folder</td>
+        <td>20GB</td>
+        <td>Storing the read-only original copy</td>
+      </tr>
+      <tr>
+        <td>Write Blocker</td>
+        <td>Optional in this lab</td>
+        <td>When examining an actual flash drive. Here we work on a prepared image, so it is not needed</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub-heading">3.2 Software</h3>
+  <table class="lab-table">
+    <thead>
+      <tr>
+        <th style="width: 44%;">Software</th>
+        <th style="width: 56%;">Usage</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Autopsy 4.x</td>
+        <td>GUI analysis, case creation, and reporting</td>
+      </tr>
+      <tr>
+        <td>FTK Imager</td>
+        <td>Previewing and verifying the image, and imaging real media (illustrative)</td>
+      </tr>
+      <tr>
+        <td>Sleuth Kit (<code class="inline">fls</code>, <code class="inline">icat</code>, <code class="inline">istat</code>, <code class="inline">tsk_recover</code>)</td>
+        <td>Verifying results via command line</td>
+      </tr>
+      <tr>
+        <td><code class="inline">mtools</code>, <code class="inline">dosfstools</code>, and <code class="inline">ImageMagick</code></td>
+        <td>Preparing the evidence image on Ubuntu</td>
+      </tr>
+      <tr>
+        <td>PowerShell (<code class="inline">Get-FileHash</code>)</td>
+        <td>Computing SHA-256 on Windows</td>
+      </tr>
+      <tr>
+        <td>HxD (Optional)</td>
+        <td>Viewing raw bytes and file signature</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="sub-heading">3.3 Safety and Ethics Rules</h3>
+  <ul>
+    <li>Fictional data only. Do not use another person's flash drive or device without written permission.</li>
+    <li>Run the lab inside a virtual machine or dedicated machine, and disable shared folders between the host and virtual machine during analysis.</li>
+    <li>Do not open any extracted file with its native application. View it in a safe viewer or within the forensic tool.</li>
+    <li>Never modify the original. Do all work on a Working Copy.</li>
+  </ul>
+
+  <h2 class="section-heading">4. Evidence Preparation</h2>
+  <p>
+    This section creates a fictional disk image (FAT32, 64MB size) containing four files: a regular budget report, an image, a text file that is actually a JPEG image (disguised by extension), and a deleted file. The script was tested on Ubuntu 24.04 and produced the image and expected artifacts.
+  </p>
+  <p><strong>Installing tools on Ubuntu:</strong></p>
+  <pre class="code-block">sudo apt update
+sudo apt install -y sleuthkit mtools dosfstools imagemagick</pre>
+
+  <p><strong>The script <code class="inline">make_evidence.sh</code>:</strong></p>
+  <pre class="code-block">#!/bin/bash
+set -e
+export TZ=UTC
+IMG=case001_usb.dd
+mkdir -p src/reports src/photos src/notes src/secret
+echo 'Q3 budget draft - dummy data' > src/reports/Q3_budget.txt
+convert -size 200x120 xc:steelblue -strip src/photos/holiday.jpg
+cp src/photos/holiday.jpg src/notes/readme.txt
+printf 'Meeting at the warehouse on Friday. Transfer to account 000-DUMMY.\n' > src/secret/plan.txt
+touch -d '2026-11-20 10:15:00' src/reports/Q3_budget.txt src/photos/holiday.jpg
+touch -d '2026-11-21 16:40:00' src/notes/readme.txt src/secret/plan.txt
+dd if=/dev/zero of=$IMG bs=1M count=64 status=none
+mkfs.vfat -F 32 -i 1A2B3C4D -n EVIDENCE $IMG >/dev/null
+export MTOOLS_SKIP_CHECK=1
+mmd -i $IMG ::/reports ::/photos ::/notes ::/secret
+mcopy -m -i $IMG src/reports/Q3_budget.txt ::/reports/
+mcopy -m -i $IMG src/photos/holiday.jpg ::/photos/
+mcopy -m -i $IMG src/notes/readme.txt ::/notes/
+mcopy -m -i $IMG src/secret/plan.txt ::/secret/
+mdel -i $IMG ::/secret/plan.txt
+sha256sum $IMG | tee $IMG.sha256</pre>
+
+  <p>
+    <strong>Execution:</strong> <code class="inline">chmod +x make_evidence.sh &amp;&amp; ./make_evidence.sh</code>. Transfer the file <code class="inline">case001_usb.dd</code> to the analysis machine.
+  </p>
+
+  <p>
+    <strong>Note about the Hash:</strong> In my test, the value came out as <span class="hash-break"><code class="inline">b84644991406c23c85507563061b2d5bb93c63442465d2aa2631a6a732a964ec</code></span>. Yours may differ because the ImageMagick version affects the JPEG image bytes. This is normal: what matters is recording your own value in the custody form and using it for comparison throughout the lab.
+  </p>
+  <p class="screenshot-note">[Screenshot 1: Running the script and sha256sum output]</p>
+
+  <h2 class="section-heading">5. Detailed Steps: Phase A and Phase B</h2>
+
+  <h4 class="phase-heading">Phase A: Receipt and Documentation</h4>
+  <ol>
+    <li>Create the case folder <code class="inline">Case001</code> containing three folders: <code class="inline">01_Original</code>, <code class="inline">02_Working</code>, and <code class="inline">03_Reports</code>.</li>
+    <li>Place the image inside <code class="inline">01_Original</code> as is.</li>
+    <li>Fill out the following Chain of Custody form (copy it into a separate document and attach it to the report):</li>
+  </ol>
+
+  <table class="lab-table">
+    <thead>
+      <tr>
+        <th style="width: 34%;">Field</th>
+        <th style="width: 66%;">Value</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Evidence ID</td>
+        <td>EV-001</td>
+      </tr>
+      <tr>
+        <td>Description</td>
+        <td>64MB USB flash drive image (<code class="inline">case001_usb.dd</code>)</td>
+      </tr>
+      <tr>
+        <td>Received From</td>
+        <td>Building Security (Fictional)</td>
+      </tr>
+      <tr>
+        <td>Received By</td>
+        <td>[Your Name]</td>
+      </tr>
+      <tr>
+        <td>Date and Time</td>
+        <td>[Write actual receipt time]</td>
+      </tr>
+      <tr>
+        <td>SHA-256 at Receipt</td>
+        <td>[Value computed in the next step]</td>
+      </tr>
+      <tr>
+        <td>Purpose</td>
+        <td>Forensic Examination</td>
+      </tr>
+      <tr>
+        <td>Notes</td>
+        <td>Condition upon receipt</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="screenshot-note">[Screenshot 2: Case folders and completed custody form]</p>
+
+  <h4 class="phase-heading">Phase B: Preservation and Verification</h4>
+  <ol>
+    <li>Compute the Hash for the original in PowerShell:
+      <pre class="code-block">Get-FileHash .\Case001\01_Original\case001_usb.dd -Algorithm SHA256</pre>
+    </li>
+    <li>Record the value in the Chain of Custody form.</li>
+    <li>Make the original read-only: right-click the file, <strong>Properties</strong>, check <code class="inline">Read-only</code>.</li>
+    <li>Copy the image to <code class="inline">02_Working</code>, then compute the Hash of the copy and compare it with the original. They must match character for character.</li>
+    <li>Work afterward on the working copy only.</li>
+  </ol>
+  <p>
+    <strong>Why?</strong> Matching the Hash before and after analysis is what proves that the examination did not alter the evidence, which supports admissibility of evidence (<code class="inline">K0800</code>, <code class="inline">K0802</code>).
+  </p>
+  <p class="screenshot-note">[Screenshot 3: Get-FileHash output showing original and copy matching]</p>
+
+  <h2 class="section-heading">5. Detailed Steps: Phases C to F</h2>
+  <p>Menu names in Autopsy may differ slightly by version, so note the version you used in your screenshots.</p>
+
+  <h4 class="phase-heading">Phase C: Creating the Case in Autopsy</h4>
+  <ol>
+    <li>Open Autopsy and select <code class="inline">New Case</code>.</li>
+    <li>Enter <code class="inline">Case Name: Case001</code>, choose <code class="inline">Base Directory</code> inside <code class="inline">Case001</code>, case type <code class="inline">Single-User</code>, then <code class="inline">Next</code>.</li>
+    <li>In Case Information, enter the case number and your name as examiner, then <code class="inline">Finish</code>.</li>
+    <li>In the <code class="inline">Add Data Source</code> wizard, choose <code class="inline">Disk Image or VM File</code>, then select the working copy from <code class="inline">02_Working</code>.</li>
+    <li>Set the time zone to <code class="inline">UTC</code> so timestamps match what is in this guide. If you leave it on your machine's time zone, timestamps will appear shifted by a few hours, which is not an error.</li>
+    <li>In <code class="inline">Configure Ingest Modules</code>, enable: <code class="inline">Hash Lookup</code>, <code class="inline">File Type Identification</code>, <code class="inline">Extension Mismatch Detector</code>, and <code class="inline">Keyword Search</code>. Leave the remaining modules disabled, as they have no value on a FAT disk of this size.</li>
+    <li>Wait for Ingest to complete in the bottom status bar.</li>
+  </ol>
+  <p class="screenshot-note">[Screenshot 4: Add Data Source wizard and selecting the working copy]</p>
+  <p class="screenshot-note">[Screenshot 5: Enabled ingest modules]</p>
+
+  <h4 class="phase-heading">Phase D: Analysis</h4>
+  <p>
+    <strong>D-1: Browsing Files.</strong> From the <code class="inline">Data Sources</code> tree, open the image and then the root. Record file names, sizes, and <code class="inline">Created</code>, <code class="inline">Written</code>, and <code class="inline">Accessed</code> timestamps.
+  </p>
+  <p class="screenshot-note">[Screenshot 6: File list in root and subdirectories]</p>
+
+  <p>
+    <strong>D-2: Deleted File.</strong> From <code class="inline">File Views</code>, open <code class="inline">Deleted Files</code>. You will find a file named <code class="inline">_lan.txt</code> in the <code class="inline">secret</code> folder. The first letter of the name is lost in FAT upon deletion, which is why the name appears incomplete. Click it and open the <code class="inline">Hex</code> or <code class="inline">Text</code> tab to read the contents, then extract it (<code class="inline">Extract File</code>) to <code class="inline">03_Reports</code> and compute its SHA-256.
+  </p>
+  <p class="screenshot-note">[Screenshot 7: Deleted file and its contents]</p>
+
+  <p>
+    <strong>D-3: Disguised File.</strong> From <code class="inline">Results</code>, open <code class="inline">Extension Mismatch Detected</code>. You will find <code class="inline">readme.txt</code> because its true signature is <code class="inline">JPEG</code>. Open the <code class="inline">Hex</code> tab and confirm that the first bytes of the file are <code class="inline">FF D8 FF</code>.
+  </p>
+  <p class="screenshot-note">[Screenshot 8: Extension mismatch alert and signature bytes]</p>
+
+  <p>
+    <strong>D-4: Matching Files.</strong> Compare the Hash of <code class="inline">readme.txt</code> with <code class="inline">holiday.jpg</code> from the <code class="inline">Metadata</code> tab. The two values match because the first file is a copy of the second with a different extension.
+  </p>
+
+  <p>
+    <strong>D-5: Timeline.</strong> From <code class="inline">Tools</code>, open <code class="inline">Timeline</code> and select November 20 and 21, 2026. Record the events in order.
+  </p>
+  <p class="screenshot-note">[Screenshot 9: Timeline for the specified dates]</p>
+
+  <h4 class="phase-heading">Phase E: Command-Line Verification</h4>
+  <p>
+    Do not rely on a single tool. On the Ubuntu machine, list the files, deleted entries, and metadata of the deleted file, and recover it:
+  </p>
+  <pre class="code-block">fls -r -p case001_usb.dd
+fls -r -d -p case001_usb.dd
+istat case001_usb.dd 69
+icat -r case001_usb.dd 69
+icat case001_usb.dd 53 | file -
+tsk_recover -e case001_usb.dd out/
+sha256sum out/secret/_lan.txt</pre>
+  <p>
+    The entry numbers (<code class="inline">69</code> for the deleted file and <code class="inline">53</code> for <code class="inline">readme</code>) are what appeared on my machine, and you will confirm them from the output of the first command. If they differ on yours, use your own numbers.
+  </p>
+  <p class="screenshot-note">[Screenshot 10: fls, istat, and icat outputs]</p>
+
+  <h4 class="phase-heading">Phase F: Reporting</h4>
+  <p>
+    From the <code class="inline">Generate Report</code> menu, select <code class="inline">HTML Report</code>. Afterward, write a summary page with five sections: Purpose, Evidence and Hash, Methodology, Results, and Limitations. Place facts in one section and interpretations in another, and do not write that S.A. is the one who deleted the file or that his intent was exfiltration, as the evidence does not prove that.
+  </p>
+
+  <h2 class="section-heading">6. Expected Results</h2>
+  <p>Verify your results against this table. I verified these results using Sleuth Kit tools on the image produced by the script:</p>
+  <table class="lab-table">
+    <thead>
+      <tr>
+        <th style="width: 30%;">Item</th>
+        <th style="width: 70%;">Expected Result</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Number of regular files</td>
+        <td>3 (<code class="inline">Q3_budget.txt</code>, <code class="inline">holiday.jpg</code>, and <code class="inline">readme.txt</code>)</td>
+      </tr>
+      <tr>
+        <td>Deleted file</td>
+        <td><code class="inline">secret/_lan.txt</code>, size 67 bytes, written on 2026-11-21 16:40:00 UTC</td>
+      </tr>
+      <tr>
+        <td>Contents of deleted file</td>
+        <td>A line about a meeting at the warehouse on Friday and a transfer to a dummy account <code class="inline">000-DUMMY</code></td>
+      </tr>
+      <tr>
+        <td>Disguised file</td>
+        <td><code class="inline">notes/readme.txt</code>, a 200x120 JPEG image</td>
+      </tr>
+      <tr>
+        <td>Budget report</td>
+        <td><code class="inline">reports/Q3_budget.txt</code>, size 29 bytes, dated 2026-11-20 10:15:00 UTC</td>
+      </tr>
+      <tr>
+        <td>Hash match</td>
+        <td><code class="inline">holiday.jpg</code> and <code class="inline">readme.txt</code> match</td>
+      </tr>
+      <tr>
+        <td>Image Hash</td>
+        <td>Matches what you recorded in the Chain of Custody before and after analysis</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="section-heading">7. Second Team Testing</h2>
+  <p>
+    Give the tester only the following folder: the guide, the script, and the expected artifacts file sealed until they finish. Do not explain anything verbally to them, as the goal is to test the guide itself. Ask them to fill out this form during execution:
+  </p>
+  <table class="lab-table" style="width: 75%;">
+    <thead>
+      <tr>
+        <th style="width: 78%;">Question</th>
+        <th style="width: 22%;" class="col-center">Answer</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Tester's name and prior experience</td>
+        <td class="col-center">[ ]</td>
+      </tr>
+      <tr>
+        <td>Time for each phase (A, B, C, D, E, F)</td>
+        <td class="col-center">[ ]</td>
+      </tr>
+      <tr>
+        <td>First step where they got stuck and reason for stopping</td>
+        <td class="col-center">[ ]</td>
+      </tr>
+      <tr>
+        <td>Unclear or incomplete step (its number)</td>
+        <td class="col-center">[ ]</td>
+      </tr>
+      <tr>
+        <td>Command that failed or differing menu name</td>
+        <td class="col-center">[ ]</td>
+      </tr>
+      <tr>
+        <td>Did their results match the table in Section 6?</td>
+        <td class="col-center">[ ]</td>
+      </tr>
+      <tr>
+        <td>Their suggestions</td>
+        <td class="col-center">[ ]</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Do not help them during testing. Record every time you intervened, as every intervention indicates a gap in the guide.</p>
+
+  <h2 class="section-heading">8. Change Log After Testing</h2>
+  <table class="lab-table">
+    <thead>
+      <tr>
+        <th style="width: 34%;">Feedback</th>
+        <th style="width: 24%;">Affected Step</th>
+        <th style="width: 30%;">Change</th>
+        <th style="width: 12%;" class="col-center">Version</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>[Tester's feedback]</td>
+        <td>[Step number]</td>
+        <td>[What you changed]</td>
+        <td class="col-center">1.1</td>
+      </tr>
+      <tr>
+        <td>[Tester's feedback]</td>
+        <td>[Step number]</td>
+        <td>[What you changed]</td>
+        <td class="col-center">1.1</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>After editing, re-test the modified steps yourself, then update the version number at the top of the guide.</p>
+
+  <h2 class="section-heading">9. Demo Scenario (3 to 5 Minutes)</h2>
+  <ol>
+    <li>(30 seconds) Introduce the case and the question: What is on the flash drive?</li>
+    <li>(45 seconds) Show the Chain of Custody form and the Hash before and after.</li>
+    <li>(60 seconds) In Autopsy, show the deleted file and then its contents.</li>
+    <li>(45 seconds) Show the extension mismatch alert and the signature bytes.</li>
+    <li>(45 seconds) Show the timeline and then a quick verification using <code class="inline">fls</code> or <code class="inline">icat</code>.</li>
+    <li>(30 seconds) Conclude with results, limitations, and what you modified after the other team's test.</li>
+  </ol>
+  <p>Record the screen with your voice, and ensure your real machine name or any personal data does not appear in the captures.</p>
+
+  <h2 class="section-heading">10. Troubleshooting</h2>
+  <table class="lab-table">
+    <thead>
+      <tr>
+        <th style="width: 30%;">Issue</th>
+        <th style="width: 34%;">Likely Cause</th>
+        <th style="width: 36%;">Solution</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Image Hash differs from the guide</td>
+        <td>Different ImageMagick version</td>
+        <td>Use your own value and record it</td>
+      </tr>
+      <tr>
+        <td>Deleted file does not appear in Autopsy</td>
+        <td>Did not open <code class="inline">Deleted Files</code> or ingest has not finished</td>
+        <td>Wait for ingest, then open <code class="inline">File Views</code> then <code class="inline">Deleted Files</code></td>
+      </tr>
+      <tr>
+        <td>Name <code class="inline">_lan.txt</code> is incomplete</td>
+        <td>FAT behavior upon deletion</td>
+        <td>Not an error; explain it in the report</td>
+      </tr>
+      <tr>
+        <td>Timestamps differ by two hours</td>
+        <td>Machine time zone</td>
+        <td>Set <code class="inline">UTC</code> or note the difference</td>
+      </tr>
+      <tr>
+        <td><code class="inline">convert</code> or <code class="inline">mcopy</code> failed</td>
+        <td>Packages not installed</td>
+        <td>Re-run the <code class="inline">apt install</code> command from Section 4</td>
+      </tr>
+      <tr>
+        <td>Extension mismatch alert does not appear</td>
+        <td><code class="inline">Extension Mismatch</code> module not enabled</td>
+        <td>Re-run ingest with it enabled</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2 class="section-heading">11. Guide Limitations</h2>
+  <ul>
+    <li>The image is fictional, small, and simple, and does not reflect the complexity of a real NTFS disk or encryption.</li>
+    <li>The guide does not cover memory or network examination; those are separate labs.</li>
+    <li>I wrote the Autopsy steps from my familiarity with the tool, and screen names may differ between versions, so adjust them as needed.</li>
+    <li>You perform the screenshots, second team testing, and demo yourself; the requirements are incomplete without them.</li>
+  </ul>
+
+</body>
+</html>

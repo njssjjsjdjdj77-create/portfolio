@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Digital Forensics Work Roles in the NICE Framework</title>
+  <style>
+    @page {
+      size: 13.3333in 7.5in;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1280px;
+      font-family: "Segoe UI", "Calibri", "Arial", sans-serif;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      background: #0f1a28;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .slide:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    /* Themes */
+    .slide--dark {
+      background-color: #101b29;
+      color: #ffffff;
+    }
+
+    .slide--light {
+      background-color: #efece4;
+      color: #17202b;
+    }
+
+    /* Slide 1: Cover */
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 88px;
+      height: 100%;
+    }
+
+    .cover__kicker {
+      font-size: 15px;
+      font-weight: 700;
+      color: #d4822a;
+      letter-spacing: 0.2px;
+      margin-bottom: 18px;
+    }
+
+    .cover__title {
+      font-size: 54px;
+      font-weight: 700;
+      line-height: 1.16;
+      color: #ffffff;
+      max-width: 980px;
+      margin-bottom: 24px;
+    }
+
+    .cover__roles {
+      font-size: 20px;
+      font-weight: 500;
+      color: #1da89e;
+      margin-bottom: 12px;
+    }
+
+    .cover__subtitle {
+      font-size: 17px;
+      font-weight: 400;
+      color: #b7c2cd;
+    }
+
+    /* Standard Content Slides */
+    .content {
+      padding: 68px 86px 52px 86px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .kicker {
+      font-size: 15px;
+      font-weight: 700;
+      color: #c97b28;
+      margin-bottom: 10px;
+    }
+
+    .page-title {
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #161f2a;
+      margin-bottom: 10px;
+    }
+
+    .slide--dark .page-title {
+      color: #ffffff;
+    }
+
+    .page-subtitle {
+      font-size: 17.5px;
+      font-weight: 400;
+      color: #36404d;
+      margin-bottom: 34px;
+      line-height: 1.45;
+    }
+
+    /* Grids & Cards */
+    .grid-3x2 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-top: 4px solid #1aa399;
+      padding: 26px 28px 28px 28px;
+    }
+
+    .grid-3x2 .card {
+      min-height: 162px;
+    }
+
+    .grid-3 .card {
+      min-height: 290px;
+    }
+
+    .card__title {
+      font-size: 21px;
+      font-weight: 700;
+      color: #129b91;
+      margin-bottom: 14px;
+    }
+
+    .card__text {
+      font-size: 16.5px;
+      line-height: 1.55;
+      color: #252f3b;
+    }
+
+    .card__list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .card__list li {
+      font-size: 16px;
+      line-height: 1.42;
+      color: #252f3b;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .card__list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: #252f3b;
+      font-weight: 700;
+    }
+
+    .code {
+      font-weight: 600;
+      color: #161f2a;
+      margin-right: 4px;
+    }
+
+    /* Footnotes */
+    .footnote {
+      margin-top: auto;
+      font-size: 13.5px;
+      color: #5b636e;
+      line-height: 1.4;
+    }
+
+    .slide--dark .footnote {
+      color: #c2ccd6;
+    }
+
+    /* Slide 6: Mapping Table */
+    .mapping-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      border: 1px solid #2b384a;
+      background-color: #142131;
+    }
+
+    .mapping-table th,
+    .mapping-table td {
+      border: 1px solid #2b384a;
+      padding: 11px 16px;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .mapping-table thead th {
+      background-color: #1b2a3c;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15.5px;
+      text-align: left;
+    }
+
+    .mapping-table thead th.col-check {
+      text-align: center;
+      width: 110px;
+    }
+
+    .mapping-table tbody td {
+      color: #e6ecf2;
+      background-color: #131f2e;
+    }
+
+    .mapping-table tbody td.col-check {
+      text-align: center;
+      font-size: 17px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 1: Cover -->
+  <section class="slide slide--dark">
+    <div class="cover">
+      <div class="cover__kicker">NIST SP 800-181 Rev. 1 · NICE Framework</div>
+      <h1 class="cover__title">Digital Forensics Work Roles<br />in the NICE Framework</h1>
+      <div class="cover__roles">Digital Forensics · Digital Evidence Analysis · Cybercrime Investigation</div>
+      <div class="cover__subtitle">Three work roles, their Knowledge, Skills, and Tasks (KST), and what a beginner needs</div>
+    </div>
+  </section>
+
+  <!-- Slide 2: Framework Overview -->
+  <section class="slide slide--light">
+    <div class="content">
+      <h2 class="page-title">Framework, Source, and Selected Work Roles</h2>
+
+      <div class="grid-3x2">
+        <div class="card">
+          <div class="card__title">What is NICE?</div>
+          <p class="card__text">A common language from NIST to describe cybersecurity work and the knowledge and skills required for it.</p>
+        </div>
+
+        <div class="card">
+          <div class="card__title">Components</div>
+          <p class="card__text">Work Role Categories, Work Roles, Competency Areas, and Tasks, Knowledge, and Skills (KST).</p>
+        </div>
+
+        <div class="card">
+          <div class="card__title">Source</div>
+          <p class="card__text">NIST components (version 2.2.0), and KST lists from NICCS pages (version 2.0.0).</p>
+        </div>
+
+        <div class="card">
+          <div class="card__title">Digital Forensics</div>
+          <p class="card__text">PD-WRL-002 · Analyze evidence from security incidents</p>
+        </div>
+
+        <div class="card">
+          <div class="card__title">Digital Evidence Analysis</div>
+          <p class="card__text">IN-WRL-002 · Collect and preserve evidence in a documented manner</p>
+        </div>
+
+        <div class="card">
+          <div class="card__title">Cybercrime Investigation</div>
+          <p class="card__text">IN-WRL-001 · Investigate intrusions and cybercrimes</p>
+        </div>
+      </div>
+
+      <div class="footnote">Responsibilities in the framework are expressed as Task statements.</div>
+    </div>
+  </section>
+
+  <!-- Slide 3: Digital Forensics -->
+  <section class="slide slide--light">
+    <div class="content">
+      <div class="kicker">PD-WRL-002 · Role on Page 46</div>
+      <h2 class="page-title">Digital Forensics</h2>
+      <p class="page-subtitle">Analyze digital evidence from security incidents to extract information supporting vulnerability remediation.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card__title">Tasks</div>
+          <ul class="card__list">
+            <li><span class="code">T1120</span> Forensically sound duplicates of evidence</li>
+            <li><span class="code">T0173</span> Timeline analysis</li>
+            <li><span class="code">T0397</span> Windows registry analysis</li>
+            <li><span class="code">T0182</span> Malware analysis</li>
+            <li><span class="code">T1175</span> Chain of custody verification</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card__title">Knowledge</div>
+          <ul class="card__list">
+            <li><span class="code">K1055</span> Digital forensics principles</li>
+            <li><span class="code">K0794</span> File systems</li>
+            <li><span class="code">K0802</span> Chain of custody</li>
+            <li><span class="code">K0850</span> Data carving</li>
+            <li><span class="code">K0852</span> Anti-forensics</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card__title">Skills</div>
+          <ul class="card__list">
+            <li><span class="code">S0612</span> Digital forensic analysis</li>
+            <li><span class="code">S0653</span> Evidence duplication</li>
+            <li><span class="code">S0599</span> Memory analysis</li>
+            <li><span class="code">S0860</span> File system analysis</li>
+            <li><span class="code">S0866</span> Log analysis</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 4: Digital Evidence Analysis -->
+  <section class="slide slide--light">
+    <div class="content">
+      <div class="kicker">IN-WRL-002 · Role on Page 52</div>
+      <h2 class="page-title">Digital Evidence Analysis</h2>
+      <p class="page-subtitle">Identify, collect, examine, and preserve digital evidence using controlled and documented techniques.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card__title">Tasks</div>
+          <ul class="card__list">
+            <li><span class="code">T1256</span> Forensically sound image collection</li>
+            <li><span class="code">T1542</span> Document original condition of evidence</li>
+            <li><span class="code">T2021</span> Recover deleted files</li>
+            <li><span class="code">T1516</span> Uncover hidden data</li>
+            <li><span class="code">T2025</span> Technical materials for legal proceedings</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card__title">Knowledge</div>
+          <ul class="card__list">
+            <li><span class="code">K1283</span> Presenting evidence in court</li>
+            <li><span class="code">K1282</span> Investigative predicate requirements</li>
+            <li><span class="code">K0800</span> Admissibility of evidence</li>
+            <li><span class="code">K0941</span> Data hiding tools</li>
+            <li><span class="code">K1220</span> Steganography</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card__title">Skills</div>
+          <ul class="card__list">
+            <li><span class="code">S0935</span> Live acquisition</li>
+            <li><span class="code">S0936</span> Powered-off device acquisition</li>
+            <li><span class="code">S0856</span> Digital evidence analysis</li>
+            <li><span class="code">S0385</span> Communicating complex concepts</li>
+            <li><span class="code">S0431</span> Critical thinking</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 5: Cybercrime Investigation -->
+  <section class="slide slide--light">
+    <div class="content">
+      <div class="kicker">IN-WRL-001 · Role on Page 30</div>
+      <h2 class="page-title">Cybercrime Investigation</h2>
+      <p class="page-subtitle">Investigate intrusion incidents and cybercrimes while balancing prosecution and intelligence gathering.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card__title">Tasks</div>
+          <ul class="card__list">
+            <li><span class="code">T1137</span> Investigate suspicious activity</li>
+            <li><span class="code">T1200</span> Elements of proof of a crime</li>
+            <li><span class="code">T1094</span> Victim and witness interviews</li>
+            <li><span class="code">T1526</span> Identify responsible parties</li>
+            <li><span class="code">T1600</span> Investigation reporting</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card__title">Knowledge</div>
+          <ul class="card__list">
+            <li><span class="code">K0676</span> Cybersecurity laws</li>
+            <li><span class="code">K0678</span> Privacy laws</li>
+            <li><span class="code">K0788</span> Adversarial tactics</li>
+            <li><span class="code">K0833</span> Attacker characteristics</li>
+            <li><span class="code">K1115</span> Chain of custody</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card__title">Skills</div>
+          <ul class="card__list">
+            <li><span class="code">S0471</span> Examining digital media</li>
+            <li><span class="code">S0848</span> Behavioral analysis</li>
+            <li><span class="code">S0863</span> Incident analysis</li>
+            <li><span class="code">S0890</span> Threat analysis</li>
+            <li><span class="code">S0807</span> Problem solving</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slide 6: Mapping Table -->
+  <section class="slide slide--dark">
+    <div class="content">
+      <h2 class="page-title">Work Roles to KST Mapping Table</h2>
+
+      <table class="mapping-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th class="col-check">DF</th>
+            <th class="col-check">DEA</th>
+            <th class="col-check">CI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>T1324 / T1325 Evidence handling and documentation</td>
+            <td class="col-check">✓</td>
+            <td class="col-check">✓</td>
+            <td class="col-check">✓</td>
+          </tr>
+          <tr>
+            <td>K0800 / K0802 Chain of custody and admissibility</td>
+            <td class="col-check">✓</td>
+            <td class="col-check">✓</td>
+            <td class="col-check">✓</td>
+          </tr>
+          <tr>
+            <td>S0589 / S0607 / S0608 Evidence integrity, collection, and handling</td>
+            <td class="col-check">✓</td>
+            <td class="col-check">✓</td>
+            <td class="col-check">✓</td>
+          </tr>
+          <tr>
+            <td>S0866 Log analysis</td>
+            <td class="col-check">✓</td>
+            <td class="col-check">✓</td>
+            <td class="col-check">✓</td>
+          </tr>
+          <tr>
+            <td>T1120 Forensically sound duplication · S0860 · K0794</td>
+            <td class="col-check">✓</td>
+            <td class="col-check">✓</td>
+            <td class="col-check"></td>
+          </tr>
+          <tr>
+            <td>S0599 Memory analysis</td>
+            <td class="col-check">✓</td>
+            <td class="col-check">✓</td>
+            <td class="col-check"></td>
+          </tr>
+          <tr>
+            <td>S0935 / S0936 Acquisition · K1283 Exhibit presentation</td>
+            <td class="col-check"></td>
+            <td class="col-check">✓</td>
+            <td class="col-check"></td>
+          </tr>
+          <tr>
+            <td>T1094 Interviews · S0848 · K0788 Behavioral analysis</td>
+            <td class="col-check"></td>
+            <td class="col-check"></td>
+            <td class="col-check">✓</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="footnote">DF = Digital Forensics · DEA = Digital Evidence Analysis · CI = Cybercrime Investigation</div>
+    </div>
+  </section>
+
+  <!-- Slide 7: Beginner Needs -->
+  <section class="slide slide--light">
+    <div class="content">
+      <h2 class="page-title" style="margin-bottom: 34px;">What Does a Beginner Need?</h2>
+
+      <div class="grid-3">
+        <div class="card" style="min-height: 250px;">
+          <div class="card__title">Core Skills</div>
+          <ul class="card__list">
+            <li>Proper evidence handling (K0802, S0589)</li>
+            <li>Operating systems, file systems, and networks</li>
+            <li>Hashing and log analysis</li>
+            <li>Law and report writing</li>
+          </ul>
+        </div>
+
+        <div class="card" style="min-height: 250px;">
+          <div class="card__title">Hands-On Practice Needed</div>
+          <ul class="card__list">
+            <li>Forensic acquisition and duplication (S0935, S0936)</li>
+            <li>Memory and file system analysis</li>
+            <li>Timeline and network traffic analysis</li>
+            <li>Simulated interviews and evidence presentation</li>
+          </ul>
+        </div>
+
+        <div class="card" style="min-height: 250px;">
+          <div class="card__title">Useful Certifications</div>
+          <ul class="card__list">
+            <li>Security+ and CySA+ for foundations</li>
+            <li>GIAC GCFE / GCFA and CHFI</li>
+            <li>EnCE and Magnet MCFE</li>
+            <li>IACIS CFCE and GIAC GCIH</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footnote">Beginner priorities are inferred from shared items, and certifications are outside the framework: verify them against the NIST C3 mapping file.</div>
+    </div>
+  </section>
+
+</body>
+</html>

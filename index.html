@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamed Mostafa — SOC Tier 1 Analyst Portfolio</title>
+  <style>
+    :root {
+      --bg-page: #f7f7f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f3f5;
+      --text-primary: #18181b;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border-light: #e4e4e7;
+      --border-strong: #d4d4d8;
+      --accent: #1d3557;
+      --accent-hover: #14263f;
+      --accent-soft: #eef2f6;
+      --status-green: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(247, 247, 245, 0.94);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .topbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* بدل space-between */
+      height: 64px;
+    }
+
+    .brand {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-left: 6px;
+      font-size: 14px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .availability {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .availability__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--status-green);
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .hero__role {
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .hero__summary {
+      font-size: 16.5px;
+      color: var(--text-secondary);
+      max-width: 760px;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn--primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn--primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn--secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn--secondary:hover {
+      background-color: var(--bg-subtle);
+    }
+
+    .hero__meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .meta-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+
+    .meta-box__label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-box__value {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Sections */
+    section.section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    section.section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section__header {
+      margin-bottom: 28px;
+    }
+
+    .section__eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .section__title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .section__desc {
+      font-size: 15.5px;
+      color: var(--text-secondary);
+      max-width: 740px;
+    }
+
+    /* Domain Introduction (About SOC T1 & DFIR) */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .overview-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 22px;
+    }
+
+    .overview-card h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .overview-card p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-group {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 22px;
+    }
+
+    .skill-group h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .skill-list li {
+      font-size: 14px;
+      color: var(--text-secondary);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .skill-list li::before {
+      content: "–";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Projects */
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .project-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 24px 26px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      transition: border-color 0.15s ease;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .project-card__num {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background-color: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .project-card__title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+
+    .project-card__file {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .project-card__desc {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #374151;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+
+    .project-card__actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 155px;
+    }
+
+    /* Contact / Footer */
+    .contact-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .contact-box h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .contact-box p {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    footer {
+      padding: 28px 0 40px 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* Modal Viewer */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(15, 23, 42, 0.6);
+      padding: 24px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 1320px;
+      height: 88vh;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background-color: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-light);
+      gap: 16px;
+    }
+
+    .modal__title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .modal__controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .modal__frame {
+      width: 100%;
+      flex: 1;
+      border: none;
+      background-color: #ffffff;
+    }
+
+    @media (max-width: 860px) {
+
+      .hero__meta-strip,
+      .overview-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card__actions {
+        flex-direction: row;
+        min-width: 0;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="container topbar__inner">
+
+      <ul class="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="availability">
+        <span class="availability__dot"></span>
+        Open to SOC Tier 1 &amp; Junior DFIR Opportunities
+      </div>
+      <h1>Mohamed Mostafa</h1>
+      <div class="hero__role">SOC Tier 1 Analyst · Digital Forensics &amp; Incident Response</div>
+      <p class="hero__summary">
+        Security Operations Center (SOC Tier 1) Analyst focused on first-line alert triage, log investigation, and
+        standards-driven Digital Forensics &amp; Incident Response (DFIR). My work emphasizes evidence integrity, clear
+        separation between verified facts and investigative hypotheses, and practical compliance with NIST and ISO
+        forensic guidelines.
+      </p>
+
+      <div class="hero__actions">
+        <a href="#projects" class="btn btn--primary">View 4 Portfolio Projects</a>
+        <a href="#overview" class="btn btn--secondary">About SOC T1 &amp; DFIR</a>
+      </div>
+
+      <div class="hero__meta-strip">
+        <div class="meta-box">
+          <div class="meta-box__label">Primary Role</div>
+          <div class="meta-box__value">SOC Tier 1 Analyst</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-box__label">Core Focus</div>
+          <div class="meta-box__value">Alert Triage &amp; DFIR</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-box__label">Standards Used</div>
+          <div class="meta-box__value">NIST 800-181 / 86 / 88</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-box__label">Portfolio Work</div>
+          <div class="meta-box__value">4 Complete Case Projects</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Domain Overview -->
+    <section id="overview" class="section">
+      <div class="section__header">
+        <div class="section__eyebrow">Background &amp; Methodology</div>
+        <h2 class="section__title">Understanding SOC Tier 1 &amp; Digital Forensics</h2>
+        <p class="section__desc">
+          Effective security operations depend on connecting fast front-line monitoring with disciplined evidence
+          handling. Here is how my work approaches each stage of the defensive lifecycle.
+        </p>
+      </div>
+
+      <div class="overview-grid">
+        <div class="overview-card">
+          <h3>1. SOC Tier 1 Triage &amp; Monitoring</h3>
+          <p>
+            Tier 1 analysts serve as the first line of defense in a Security Operations Center. Core responsibilities
+            include reviewing incoming security alerts, correlating host, network, and authentication logs, filtering
+            false positives, and escalating validated incidents with accurate context and timelines.
+          </p>
+        </div>
+
+        <div class="overview-card">
+          <h3>2. Forensic Integrity &amp; Disk Analysis</h3>
+          <p>
+            When an endpoint or removable medium is suspected in an incident, preservation comes first. Every
+            examination works strictly on a verified Working Copy—backed by SHA-256 hashing and a documented Chain of
+            Custody—before inspecting deleted files, file signatures, and MACB timestamps.
+          </p>
+        </div>
+
+        <div class="overview-card">
+          <h3>3. Investigation &amp; Media Sanitization</h3>
+          <p>
+            Post-incident work requires structured reporting (separating confirmed facts from hypotheses), mapping
+            open-source intelligence using the Admiralty Code, and closing the lifecycle safely through NIST SP 800-88
+            Rev. 1 Clear, Purge, or Destroy media sanitization procedures.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section">
+      <div class="section__header">
+        <div class="section__eyebrow">Technical Capabilities</div>
+        <h2 class="section__title">Skills, Standards &amp; Tooling</h2>
+        <p class="section__desc">
+          Practical skills and frameworks applied directly across the four documented projects below.
+        </p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>SOC &amp; Incident Response</h3>
+          <ul class="skill-list">
+            <li>Alert Triage &amp; Incident Escalation</li>
+            <li>Log Review (Windows Events, Linux, CMS, NAT/DNS)</li>
+            <li>Chronological Timeline Reconstruction</li>
+            <li>OSINT Source Credibility Assessment (Admiralty Code)</li>
+            <li>NIST SP 800-61 &amp; NIST SP 800-86 Workflows</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Digital Forensics</h3>
+          <ul class="skill-list">
+            <li>Disk Forensics &amp; File System Analysis (FAT32 / NTFS)</li>
+            <li>Deleted File Recovery &amp; Signature Carving</li>
+            <li>Extension Mismatch &amp; File Header Verification</li>
+            <li>Chain of Custody &amp; SHA-256 Integrity Verification</li>
+            <li>ISO/IEC 27037 &amp; NIST SP 800-88 Rev. 1 Sanitization</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Tools &amp; Platforms</h3>
+          <ul class="skill-list">
+            <li>Autopsy 4.x &amp; FTK Imager</li>
+            <li>The Sleuth Kit (fls, icat, istat, tsk_recover)</li>
+            <li>Recuva Deep Scan &amp; HxD Hex Editor</li>
+            <li>PowerShell (Get-FileHash), DiskPart &amp; Format (/P:0)</li>
+            <li>Ubuntu Linux (mtools, dosfstools, ImageMagick)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="section__header">
+        <div class="section__eyebrow">Selected Work</div>
+        <p class="section__desc">
+          Four structured deliverables covering NICE workforce mapping, practical disk forensics, a full DFIR case
+          study, and NIST media sanitization verification.
+        </p>
+      </div>
+
+      <div class="projects-list">
+
+        <!-- Project 1 -->
+        <article class="project-card">
+          <div>
+            <span class="project-card__num">Project 01 · Role Taxonomy</span>
+            <h3 class="project-card__title">Digital Forensics Work Roles in the NICE Framework</h3>
+            <div class="project-card__file">Source: slides.html (7-Slide Presentation)</div>
+            <p class="project-card__desc">
+              A concise reference deck mapping three core forensic roles under NIST SP 800-181 Rev. 1—Digital Forensics
+              (PD-WRL-002), Digital Evidence Analysis (IN-WRL-002), and Cybercrime Investigation (IN-WRL-001)—to their
+              Tasks, Knowledge, and Skills (KST), including a cross-role KST mapping table and an entry-level skill
+              roadmap.
+            </p>
+            <div class="tag-row">
+              <span class="tag">NIST SP 800-181 Rev. 1</span>
+              <span class="tag">NICE Framework</span>
+              <span class="tag">KST Crosswalk</span>
+              <span class="tag">Entry-Level Roadmap</span>
+            </div>
+          </div>
+          <div class="project-card__actions">
+            <button type="button" class="btn btn--primary"
+              onclick="openViewer('projects/slides.html', 'Project 01 — Digital Forensics Work Roles in the NICE Framework')">Preview</button>
+            <a class="btn btn--secondary" href="projects/slides.html" target="_blank" rel="noopener">Open File</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card">
+          <div>
+            <span class="project-card__num">Project 02 · Hands-On Lab</span>
+            <h3 class="project-card__title">Individual Forensics Lab Guide: Disk Forensics</h3>
+            <div class="project-card__file">Source: lab_guide.html (Case 001 Lab Guide)</div>
+            <p class="project-card__desc">
+              A step-by-step disk forensics lab guide simulating a suspected employee USB drive investigation (Case
+              001). Covers reproducible FAT32 evidence generation in Ubuntu, SHA-256 verification in PowerShell, Chain
+              of Custody logging, deleted file recovery and extension-mismatch analysis in Autopsy 4.x, CLI
+              cross-checking with The Sleuth Kit, and peer-testing validation.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Autopsy 4.x</span>
+              <span class="tag">Sleuth Kit</span>
+              <span class="tag">SHA-256</span>
+              <span class="tag">Chain of Custody</span>
+              <span class="tag">FAT32 Analysis</span>
+            </div>
+          </div>
+          <div class="project-card__actions">
+            <button type="button" class="btn btn--primary"
+              onclick="openViewer('projects/lab_guide.html', 'Project 02 — Individual Forensics Lab Guide: Disk Forensics')">Preview</button>
+            <a class="btn btn--secondary" href="projects/lab_guide.html" target="_blank" rel="noopener">Open File</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card">
+          <div>
+            <span class="project-card__num">Project 03 · Incident Report</span>
+            <h3 class="project-card__title">Digital Forensics and Incident Response (DFIR) Report</h3>
+            <div class="project-card__file">Source: report.html (18-Page Case Study)</div>
+            <p class="project-card__desc">
+              A comprehensive DFIR case study analyzing the October 29, 2026 26th of July Corridor DOOH digital
+              billboard incident. Includes OSINT documentation, a 10-source Admiralty Code credibility matrix, DOOH
+              cloud/network architecture analysis, 5-category evidence inventory, ISO/IEC 27037 collection &amp; hashing
+              plan, timeline, 3 technical hypotheses, and governance recommendations.
+            </p>
+            <div class="tag-row">
+              <span class="tag">DFIR Case Study</span>
+              <span class="tag">Admiralty Code (OSINT)</span>
+              <span class="tag">ISO/IEC 27037</span>
+              <span class="tag">DOOH Architecture</span>
+              <span class="tag">NIST SP 800-61</span>
+            </div>
+          </div>
+          <div class="project-card__actions">
+            <button type="button" class="btn btn--primary"
+              onclick="openViewer('projects/report.html', 'Project 03 — Digital Forensics and Incident Response (DFIR) Report')">Preview</button>
+            <a class="btn btn--secondary" href="projects/report.html" target="_blank" rel="noopener">Open File</a>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card">
+          <div>
+            <span class="project-card__num">Project 04 · Sanitization &amp; Wipe Verification</span>
+            <h3 class="project-card__title">Media Sanitization Methodology, Multi-Media Selection &amp; Practical USB
+              Wipe Verification</h3>
+            <div class="project-card__file">Source: DOC-20261209-WA0009.pdf (NIST SP 800-88 Rev. 1)</div>
+            <p class="project-card__desc">
+              An engineering and laboratory report comparing Clear, Purge, and Destroy sanitization categories across
+              HDD, SSD (FTL/over-provisioning), and USB Flash media under NIST SP 800-88 Rev. 1. Demonstrates that
+              Windows Quick Format leaves files recoverable via Recuva Deep Scan, executes full-sector zero overwriting
+              via <code style="font-family: Consolas, monospace; font-size: 13px;">format /P:0</code> with 0 recovered
+              files, and provides a completed Certificate of Sanitization.
+            </p>
+            <div class="tag-row">
+              <span class="tag">NIST SP 800-88 Rev. 1</span>
+              <span class="tag">Clear / Purge / Destroy</span>
+              <span class="tag">DiskPart &amp; format /P:0</span>
+              <span class="tag">Recuva Verification</span>
+            </div>
+          </div>
+          <div class="project-card__actions">
+            <button type="button" class="btn btn--primary"
+              onclick="openViewer('projects/DOC-20261209-WA0009.pdf', 'Project 04 — Media Sanitization Methodology & Practical USB Wipe Verification')">Preview</button>
+            <a class="btn btn--secondary" href="projects/DOC-20261209-WA0009.pdf" target="_blank" rel="noopener">Open
+              PDF</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="contact-box">
+        <div>
+          <h3>Contact &amp; Availability</h3>
+          <p>Mohamed Mostafa — SOC Tier 1 Analyst · Available for full-time roles, internships, and technical
+            assessments.</p>
+        </div>
+        <div class="contact-links">
+          <a class="btn btn--primary" href="mailto:235195@eru.edu.eg">Email</a>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- Document Preview Modal -->
+  <div id="viewerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+    <div class="modal">
+      <div class="modal__header">
+        <div id="viewerTitle" class="modal__title">Project Preview</div>
+        <div class="modal__controls">
+          <a id="viewerExternal" class="btn btn--secondary" href="#" target="_blank" rel="noopener"
+            style="padding: 6px 12px; font-size: 13px;">Open in New Tab</a>
+          <button type="button" class="btn btn--primary" onclick="closeViewer()"
+            style="padding: 6px 12px; font-size: 13px;">Close</button>
+        </div>
+      </div>
+      <iframe id="viewerFrame" class="modal__frame" title="Project Document Preview"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("viewerModal");
+    const frame = document.getElementById("viewerFrame");
+    const titleEl = document.getElementById("viewerTitle");
+    const extLink = document.getElementById("viewerExternal");
+
+    function openViewer(src, title) {
+      titleEl.textContent = title;
+      extLink.href = src;
+      frame.src = src;
+      modal.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeViewer() {
+      modal.classList.remove("is-open");
+      frame.src = "about:blank";
+      document.body.style.overflow = "";
+    }
+
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) {
+        closeViewer();
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && modal.classList.contains("is-open")) {
+        closeViewer();
+      }
+    });
+  </script>
+
+</body>
+
+</html>

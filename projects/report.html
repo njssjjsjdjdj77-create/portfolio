@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Digital Forensics and Incident Response (DFIR) Report</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 20mm 20mm 20mm 20mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: "Segoe UI", "Calibri", "Arial", sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.52;
+      color: #1f2937;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Cover / Page 1 Header Block */
+    .report-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .report-header__title {
+      font-size: 15pt;
+      font-weight: 700;
+      color: #1b498b;
+      margin-bottom: 10px;
+    }
+
+    .report-header__subtitle {
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .report-header__desc {
+      font-size: 10.5pt;
+      color: #4b5563;
+      line-height: 1.5;
+      max-width: 95%;
+      margin: 0 auto;
+    }
+
+    .disclaimer {
+      margin-top: 24px;
+      font-size: 10pt;
+      color: #4b5563;
+      text-align: center;
+      line-height: 1.55;
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-size: 13pt;
+      font-weight: 700;
+      color: #1b498b;
+      border-bottom: 1.5px solid #1b498b;
+      padding-bottom: 5px;
+      margin-top: 18px;
+      margin-bottom: 12px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .section-title--first {
+      margin-top: 0;
+    }
+
+    .subsection-title {
+      font-size: 11.2pt;
+      font-weight: 700;
+      color: #1b498b;
+      margin-top: 15px;
+      margin-bottom: 7px;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin-bottom: 9px;
+      text-align: justify;
+    }
+
+    .intro-p {
+      margin-bottom: 11px;
+    }
+
+    /* Lists */
+    ul.doc-list {
+      list-style: disc;
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    ul.doc-list li {
+      margin-bottom: 7px;
+      text-align: justify;
+    }
+
+    ul.doc-list li strong {
+      color: #111827;
+    }
+
+    /* Tables */
+    table.doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      margin-bottom: 14px;
+      font-size: 9.8pt;
+      line-height: 1.45;
+    }
+
+    table.doc-table thead {
+      display: table-header-group;
+    }
+
+    table.doc-table tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    table.doc-table th {
+      background-color: #1b498b;
+      color: #ffffff;
+      font-weight: 700;
+      text-align: left;
+      padding: 8px 10px;
+      border: 1px solid #1b498b;
+      vertical-align: middle;
+    }
+
+    table.doc-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e5e7eb;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    table.doc-table tbody tr:nth-child(odd) td {
+      background-color: #f4f7fa;
+    }
+
+    table.doc-table tbody tr:nth-child(even) td {
+      background-color: #ffffff;
+    }
+
+    .col-center {
+      text-align: center !important;
+    }
+
+    .mono {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 9pt;
+      word-break: break-all;
+    }
+
+    .page-break {
+      break-before: page;
+      page-break-before: always;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: Cover & Metadata -->
+  <div class="report-header">
+    <div class="report-header__title">Digital Forensics and Incident Response (DFIR) Report</div>
+    <div class="report-header__subtitle">Comprehensive Case Study: 26th of July Corridor Digital Billboard Hacking Incident (6th of October City Direction)</div>
+    <div class="report-header__desc">
+      Monitoring Published Information, Source Credibility Assessment, Digital Evidence Inventory, Chain of Custody Plan, Hashing, Timeline, and Possible Technical Hypotheses
+    </div>
+  </div>
+
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th style="width: 30%;">Field</th>
+        <th style="width: 70%;">Approved Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Assignment Classification</strong></td>
+        <td>Individual Applied Research Project — Cybersecurity and Digital Forensics (Relative Weight: 30%)</td>
+      </tr>
+      <tr>
+        <td><strong>Study Subject</strong></td>
+        <td>Incident involving inappropriate content broadcast on a Digital Out-of-Home (DOOH) billboard along the 26th of July Corridor in the Giza / 6th of October area</td>
+      </tr>
+      <tr>
+        <td><strong>Incident Date</strong></td>
+        <td>Thursday, October 29, 2026</td>
+      </tr>
+      <tr>
+        <td><strong>Analytical Scope</strong></td>
+        <td>Open-Source Intelligence (OSINT) analysis, potential digital evidence, forensic preservation procedures, and technical scenarios</td>
+      </tr>
+      <tr>
+        <td><strong>Ethical and Legal Controls</strong></td>
+        <td>Strict adherence to documented information without fabrication, and complete abstention from any active scanning or attempt to breach any system</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="disclaimer">
+    Methodological and Ethical Notice: This report relies exclusively on publicly published official statements and press reports regarding the incident, with a clear separation between officially confirmed facts and investigative hypotheses and standard digital forensics recommendations in accordance with ISO/IEC 27037 and NIST SP 800-86.
+  </p>
+
+  <!-- PAGE 2: Table of Contents & Executive Summary -->
+  <div class="page-break"></div>
+  <h2 class="section-title section-title--first">Table of Contents and Executive Summary</h2>
+
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th style="width: 15%;">Section</th>
+        <th style="width: 34%;">Main Axis Title</th>
+        <th style="width: 51%;">Coverage Scope</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Axis 1</strong></td>
+        <td>Investigative Documentation of the Incident (OSINT)</td>
+        <td>Time, location, nature of displayed content, and interacting parties</td>
+      </tr>
+      <tr>
+        <td><strong>Axis 2</strong></td>
+        <td>Source Registry and Credibility Assessment</td>
+        <td>Analysis of 10 official, media, and technical sources according to a credibility assessment matrix</td>
+      </tr>
+      <tr>
+        <td><strong>Axis 3</strong></td>
+        <td>Technical Architecture of Digital Advertising Systems (DOOH)</td>
+        <td>System components, cloud communication points, and potential attack surfaces</td>
+      </tr>
+      <tr>
+        <td><strong>Axis 4</strong></td>
+        <td>Inventory and Classification of Potential Digital Evidence</td>
+        <td>CMS logs, controller, network, surveillance cameras, and communication channels</td>
+      </tr>
+      <tr>
+        <td><strong>Axis 5</strong></td>
+        <td>Evidence Collection Plan and Chain of Custody</td>
+        <td>Containment procedures, forensic imaging, cryptographic hashing (SHA-256), and documentation forms</td>
+      </tr>
+      <tr>
+        <td><strong>Axis 6</strong></td>
+        <td>Detailed Timeline of Events</td>
+        <td>Chronological sequence from field observation through precautionary measures and investigation</td>
+      </tr>
+      <tr>
+        <td><strong>Axis 7</strong></td>
+        <td>Technical Hypothesis Analysis (3 Possible Explanations)</td>
+        <td>Cloud broadcast platform breach, control unit breach, or internal/operational error</td>
+      </tr>
+      <tr>
+        <td><strong>Axis 8</strong></td>
+        <td>Preventive Recommendations and Governance Controls</td>
+        <td>Securing public road billboard infrastructure and emergency shutdown mechanisms</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">Executive Summary of the Incident</h3>
+  <p>
+    On Thursday, October 29, 2026, the vital 26th of July Corridor road in Giza Governorate—specifically in the direction leading to 6th of October City—witnessed a cyber incident that sparked widespread controversy across social media platforms as well as media and security circles. The incident involved the interruption of the usual advertising broadcast on one of the giant electronic billboards and the appearance of pornographic and inappropriate video clips before motorists and passersby for a brief period prior to intervention to shut down the screen.
+  </p>
+  <p>
+    The Egyptian Ministry of Interior issued an official statement on the evening of the same day clarifying that security monitoring had detected the incident, and upon inspection it was found that the billboard is owned by a local advertising company contracted with an international company responsible for managing and broadcasting advertising content electronically. The statement confirmed that the electronic website and cloud platform of the international company had been subjected to a cyber breach, which led to the broadcast of those scenes on the 26th of July Corridor screen and on other similar screens in several countries at the exact same time. Immediately, the operating company and relevant authorities took precautionary technical measures consisting of disconnecting the broadcast from the affected screen and halting all advertising screens along the corridor pending completion of technical inspection and system hardening.
+  </p>
+
+  <!-- AXIS 1 -->
+  <div class="page-break"></div>
+  <h2 class="section-title section-title--first">Axis 1: Investigative Documentation of the Incident According to Open Sources (OSINT)</h2>
+  <p class="intro-p">
+    All publicly available details regarding the incident were collected from official statements and documented press coverage, with a strict commitment not to add any unpublished details or entity names that did not appear in official statements.
+  </p>
+
+  <h3 class="subsection-title">1.1 Temporal and Spatial Context of the Incident</h3>
+  <ul class="doc-list">
+    <li><strong>Incident Date:</strong> Thursday, October 29, 2026. Video clips filmed by passersby began circulating on social media during the daytime/early evening hours, and the operating company's statement and the Ministry of Interior's statement were issued on the evening of the same day (approximately 7:44 PM to 8:55 PM Cairo time).</li>
+    <li><strong>Exact Geographic Location:</strong> The vital 26th of July Corridor road, within Giza Governorate, specifically on the link heading from Mohandessin district toward 6th of October City, which is a major traffic artery experiencing heavy traffic density throughout the day.</li>
+    <li><strong>Extended Geographic Scope:</strong> According to the official statement of the Egyptian Ministry of Interior, the technical impact of the breach was not limited to the screen located in Giza Governorate alone, but extended to include similar advertising screens linked to the same international company in several other countries at the exact same time.</li>
+  </ul>
+
+  <h3 class="subsection-title">1.2 Nature of Displayed Content and Display Duration</h3>
+  <ul class="doc-list">
+    <li><strong>Unauthorized Content:</strong> Pornographic video clips and inappropriate footage contrary to public morals appeared suddenly in place of the scheduled commercial advertisements.</li>
+    <li><strong>Display Duration:</strong> Press coverage (such as Al Araby TV) reported that the clips appeared for a few seconds in front of passersby and motorists, yet it was sufficient for several citizens to film them with their mobile phones and share them widely across social media platforms.</li>
+    <li><strong>Operating Entity (per Official Statements):</strong> The Ministry of Interior clarified that the billboard belongs to a local advertising company in Egypt, which is bound by an electronic broadcast contract with an international company specialized in managing and broadcasting digital advertisements, and that the breach targeted the website / broadcast system of the international company (without officially disclosing the trade name of either company in the Ministry's statement).</li>
+  </ul>
+
+  <h3 class="subsection-title">1.3 Entities and Parties Addressing the Incident</h3>
+  <ul class="doc-list">
+    <li><strong>Egyptian Ministry of Interior:</strong> The first official authority to issue an explanatory statement on October 29, 2026, confirming the detection of the incident via security monitoring, revealing its link to the breach of the contracted international company's website, and confirming that legal and technical measures were taken.</li>
+    <li><strong>Screen Operating Company and Relevant Corridor Authorities:</strong> Issued a press clarification on the evening of October 29, 2026 confirming an unauthorized breach by an unknown party, an immediate decision to shut down the screen as a precaution pending the conclusion of investigations, as well as a decision to temporarily halt all advertising screens along the 26th of July Corridor pending inspection.</li>
+    <li><strong>Cybersecurity Experts:</strong> Technical analytical statements emerged, notably by Eng. Aysam Salah El-Din (Cybersecurity Expert) in an interview with Al-Masry Al-Youm newspaper on November 1, 2026, where he analyzed the risks of cloud connectivity for public screens and recommended installing emergency Kill Switches, while also noting the circulation of unconfirmed reports regarding the possibility that the attacker was from Brazil and the recurrence of similar incidents in Germany and England.</li>
+    <li><strong>Egyptian and Arab Media Outlets:</strong> Dozens of press and television outlets covered the incident, including: Al-Masry Al-Youm, Masrawy, El-Shorouk, Cairo 24, Sada El-Balad, Al Arabiya Net, Al Araby TV, and Ro'ya News Network.</li>
+    <li><strong>Social Media Users:</strong> Users of platforms (X / formerly Twitter, Facebook, and Telegram) interacted with the circulating clips, expressing their outrage and demanding accountability for operating companies and stricter security and technical oversight on public road screens.</li>
+  </ul>
+
+  <!-- AXIS 2 -->
+  <div class="page-break"></div>
+  <h2 class="section-title section-title--first">Axis 2: Source Registry and Credibility Assessment</h2>
+  <p class="intro-p">
+    To ensure scientific and investigative rigor, all sources from which information was drawn were classified and their credibility assessed according to the Open-Source Intelligence Admiralty Code (OSINT Admiralty Code) methodology, which measures source reliability (A to F) and information accuracy (1 to 6).
+  </p>
+
+  <h3 class="subsection-title">2.1 Adopted Evaluation Criteria</h3>
+  <ul class="doc-list">
+    <li><strong>Very High Credibility (A1 - Official):</strong> Statements issued directly by competent governmental and security authorities (Egyptian Ministry of Interior) and quoted verbatim by major news agencies and newspapers.</li>
+    <li><strong>High Credibility (B2 - Professional Media):</strong> Press coverage from well-known media institutions committed to conveying official statements and expert remarks without sensationalism.</li>
+    <li><strong>Medium / Analytical Credibility (C3 - Expert Opinion or Press Inference):</strong> Technical analyses by cybersecurity experts or reports monitoring Telegram channels, which offer plausible explanations but do not represent final official forensic investigation results.</li>
+    <li><strong>Low / Unconfirmed Credibility (D4 - Rumors and Speculation):</strong> Claims circulating on social media platforms or unknown channels regarding the perpetrators' identity or nationality without verified technical evidence.</li>
+  </ul>
+
+  <h3 class="subsection-title">2.2 Table of Documented Sources and Their Evaluation</h3>
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th style="width: 5%;" class="col-center">#</th>
+        <th style="width: 22%;">Source Name / Entity</th>
+        <th style="width: 15%;">Publication Date</th>
+        <th style="width: 34%;">Key Information in Source</th>
+        <th style="width: 24%;">Rating &amp; Justification</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="col-center">1</td>
+        <td>Egyptian Ministry of Interior Statement (quoted via Masrawy and El-Shorouk)</td>
+        <td>October 29, 2026<br />(08:54 PM)</td>
+        <td>Confirmed detection of the incident in Giza, linkage of the screen to a local company contracted with an international company whose website was breached, simultaneous broadcast across several countries, cessation of broadcast, and initiation of legal measures.</td>
+        <td><strong>Very High (A1)</strong><br />Direct official source responsible for the investigation.</td>
+      </tr>
+      <tr>
+        <td class="col-center">2</td>
+        <td>Screen Operating Company Statement (quoted via Masrawy and Phenix News)</td>
+        <td>October 29, 2026<br />(07:44 PM)</td>
+        <td>Acknowledged detection of an unauthorized breach by an unknown party, and immediate shutdown of the screen as a precautionary measure pending completion of investigations.</td>
+        <td><strong>Very High (A1)</strong><br />Direct statement from the operating party of the affected system.</td>
+      </tr>
+      <tr>
+        <td class="col-center">3</td>
+        <td>Security Source (quoted via Afaq Akhbar Masr)</td>
+        <td>October 29, 2026</td>
+        <td>Precise location identification (26th of July Corridor toward 6th of October City), and the decision to temporarily halt all advertising screens along the corridor pending inspection.</td>
+        <td><strong>High (B2)</strong><br />Statement by a security source defining the geographic scope and precautionary measure.</td>
+      </tr>
+      <tr>
+        <td class="col-center">4</td>
+        <td>Al Araby TV Report</td>
+        <td>October 30, 2026</td>
+        <td>Documented duration of footage appearance (a few seconds), location of the corridor linking Mohandessin and 6th of October, and monitoring of citizens' reactions on X.</td>
+        <td><strong>High (B2)</strong><br />Balanced professional coverage documenting field and digital context.</td>
+      </tr>
+      <tr>
+        <td class="col-center">5</td>
+        <td>Al Arabiya Channel Report (Al Arabiya Net)</td>
+        <td>October 31, 2026</td>
+        <td>Technical analysis of electronic billboard vulnerabilities, emphasizing that official authorities had not yet announced precise technical details of how the breach occurred.</td>
+        <td><strong>High (B2)</strong><br />Adheres to accuracy and separates technical possibilities from official facts.</td>
+      </tr>
+      <tr>
+        <td class="col-center">6</td>
+        <td>Interview with Eng. Aysam Salah El-Din (Al-Masry Al-Youm)</td>
+        <td>November 1, 2026</td>
+        <td>Analysis of cloud breach risks, recommendation to install a Kill Switch device, and reference to unconfirmed circulating information about the attacker being Brazilian.</td>
+        <td><strong>Medium-High (B3)</strong><br />Engineering analysis is reliable, while reference to the attacker's nationality is merely unconfirmed circulation.</td>
+      </tr>
+      <tr>
+        <td class="col-center">7</td>
+        <td>Al-Masry Lite Report (Al-Masry Al-Youm)</td>
+        <td>October 30, 2026</td>
+        <td>Comparison of the incident with prior international incidents (Australia, USA, Indonesia, Malaysia) and explanation of 5 common attack vectors against digital display systems.</td>
+        <td><strong>High (B2)</strong><br />Useful benchmark comparison while refraining from asserting any specific vulnerability in the Giza incident.</td>
+      </tr>
+      <tr>
+        <td class="col-center">8</td>
+        <td>Ro'ya News Network</td>
+        <td>October 29, 2026</td>
+        <td>Reference to monitoring a channel on Telegram claiming ability to discover vulnerabilities in billboards, with the reservation that the Interior Ministry statement did not mention it.</td>
+        <td><strong>Medium (C3)</strong><br />Good professional scrutiny by not asserting the accuracy of the Telegram channel's claims.</td>
+      </tr>
+      <tr>
+        <td class="col-center">9</td>
+        <td>Cairo 24 and Sada El-Balad</td>
+        <td>October 29, 2026</td>
+        <td>Conveyed details of the Interior Ministry statement regarding halting broadcast on screens belonging to the affected company and continuing technical inspection.</td>
+        <td><strong>High (B2)</strong><br />Accurate transmission of the official statement without distortion.</td>
+      </tr>
+      <tr>
+        <td class="col-center">10</td>
+        <td>Social Media Posts (X / Telegram)</td>
+        <td>October 29, 2026</td>
+        <td>Circulation of video clips filmed from the street, accompanied by speculation and questions regarding responsibility.</td>
+        <td><strong>Low (D4)</strong><br />Useful only to establish timing and public spread; its interpretations are not relied upon.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">2.3 Information Gaps in Open Sources</h3>
+  <p>
+    The objective analysis of published sources reveals several intentional information gaps for reasons related to the confidentiality of forensic investigations and information security, most notably: non-disclosure of the trade name of the local advertising company or the contracted international company, failure to specify the Content Management System (CMS) type or Controller model used in the screen, and absence of a final statement precisely identifying the perpetrators or the exploited technical vulnerability.
+  </p>
+
+  <!-- AXIS 3 -->
+  <div class="page-break"></div>
+  <h2 class="section-title section-title--first">Axis 3: Technical Architecture of Digital Out-of-Home (DOOH) Systems</h2>
+  <p class="intro-p">
+    To understand the nature of potential digital evidence and develop an accurate forensic collection plan, the standard technical architecture of internet-connected giant Digital Out-of-Home (DOOH) billboards must first be deconstructed, which aligns with the description in the Ministry of Interior's statement (a local company contracting with an international broadcast platform over the internet).
+  </p>
+
+  <h3 class="subsection-title">3.1 Core Components of the Advertising Broadcast System</h3>
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th style="width: 22%;">Technical Layer</th>
+        <th style="width: 26%;">Hardware &amp; Software Components</th>
+        <th style="width: 26%;">Operational Function</th>
+        <th style="width: 26%;">Potential Vulnerabilities</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Central Cloud Platform (Cloud CMS)</strong></td>
+        <td>Web servers, databases, Content Management Web Portal, Application Programming Interfaces (APIs).</td>
+        <td>Scheduling advertising campaigns, uploading video files, and distributing them to screens worldwide.</td>
+        <td>Compromise of admin accounts, web application vulnerabilities (SQLi/RCE), or API key leakage.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Communication &amp; Network Channel (Network &amp; Transport)</strong></td>
+        <td>Industrial cellular router (4G/5G Industrial Router), data SIM card, VPN tunnel, firewall.</td>
+        <td>Connecting the field screen to the international cloud platform to receive updates and commands.</td>
+        <td>Public IP exposed to the internet, absence of VPN encryption, or weak firewall settings.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Media Player (Media Player / IPC)</strong></td>
+        <td>Embedded industrial computer (Windows/Linux/Android Box) mounted inside the screen cabinet.</td>
+        <td>Downloading video files from the cloud, caching them locally, and outputting the video signal.</td>
+        <td>Enabling remote access services (RDP/VNC/TeamViewer) with default or weak passwords.</td>
+      </tr>
+      <tr>
+        <td><strong>4. Display Controller (LED Controller)</strong></td>
+        <td>Sending Card (such as Novastar or Colorlight) and Receiving Cards.</td>
+        <td>Converting video signal (HDMI/DVI) into digital control signals that drive the LED matrix.</td>
+        <td>Possibility of direct connection via network cable or unsecured local Wi-Fi in the screen vicinity.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">3.2 Analytical Assessment of Simultaneous Multi-Country Broadcast</h3>
+  <p>
+    The detail reported in the Ministry of Interior's statement—that the breach affected the international company's website and led to broadcasting the clips on the 26th of July Corridor screen and similar screens across several countries at the exact same time—is a highly significant forensic indicator. Technically, simultaneous broadcasting across multiple geographic borders means that the attack was not local (such as physical linkage to the screen cabinet in Giza), but rather occurred at the level of the international company's Centralized Management Layer (Centralized CMS / CDN), where the attacker pushed an unauthorized video file (Broadcast Push / Playlist Override) to a wide array of media players connected to the platform simultaneously.
+  </p>
+
+  <!-- AXIS 4 -->
+  <div class="page-break"></div>
+  <h2 class="section-title section-title--first">Axis 4: Inventory and Classification of Potential Digital Evidence</h2>
+  <p class="intro-p">
+    Based on the technical architecture of the affected advertising system, the digital evidence that must be preserved and forensically examined falls into five main categories covering the cloud, network, field hardware, and physical environment.
+  </p>
+
+  <h3 class="subsection-title">4.1 Advertising Management System Logs (CMS &amp; Web Server Logs)</h3>
+  <ul class="doc-list">
+    <li><strong>Authentication &amp; Access Logs:</strong> Include source IP addresses, exact UTC timestamps, User IDs, and login success or failure logs, to determine whether access occurred via a legitimate compromised account or authentication bypass.</li>
+    <li><strong>Audit &amp; Content Modification Logs:</strong> Logs of uploading the pornographic file to the server, original file name, size, digital hash, and the account that created the Emergency/Override Broadcast command and pushed it to the screens.</li>
+    <li><strong>Web Application &amp; API Logs:</strong> Web server logs (Apache/Nginx/IIS) or API gateway logs to detect any code injection attempts, upload of Web Shells, or exploitation of vulnerabilities in the international company's control panel.</li>
+  </ul>
+
+  <h3 class="subsection-title">4.2 Media Player &amp; LED Controller Evidence (Media Player &amp; LED Controller)</h3>
+  <ul class="doc-list">
+    <li><strong>Volatile Memory / RAM:</strong> Capturing a full RAM dump of the field Media Player before disconnecting electrical power if possible, to extract active processes, open network connections, and any fileless malware running exclusively in memory.</li>
+    <li><strong>Local Storage Media (Storage Media / SSD / SD Card):</strong> The inappropriate video file itself cached in the downloads folder or broadcast folder, along with its MACB Timestamps (creation, modification, access timestamps) establishing the exact moment it arrived on the device.</li>
+    <li><strong>OS &amp; Remote Access Logs:</strong> Windows Event Logs or Linux <span class="mono">/var/log</span>, and active session logs of remote control software (such as TeamViewer, AnyDesk, RDP, SSH) to verify whether the field device was controlled directly.</li>
+    <li><strong>LED Controller Configuration &amp; Logs:</strong> Inspecting Sending Card settings and Input Source Switching logs to verify that no external local broadcast source was connected.</li>
+  </ul>
+
+  <h3 class="subsection-title">4.3 Network &amp; ISP Evidence (Network &amp; ISP Evidence)</h3>
+  <ul class="doc-list">
+    <li><strong>Router &amp; Firewall Logs:</strong> Network Address Translation (NAT) tables, NetFlow session logs, and inbound and outbound connections at the time of the incident.</li>
+    <li><strong>ISP / Telecom Carrier Logs:</strong> Contacting the telecom provider supplying the screen's data SIM card to obtain CGNAT IP assignment logs and transferred data volumes during the minute the unauthorized broadcast began.</li>
+    <li><strong>DNS Query Logs:</strong> Tracking domains communicated with by the media player to detect any malicious redirection (DNS Hijacking) or communication with Command and Control (C2) servers.</li>
+  </ul>
+
+  <h3 class="subsection-title">4.4 Physical &amp; CCTV Evidence (Physical &amp; CCTV Evidence)</h3>
+  <ul class="doc-list">
+    <li><strong>Traffic &amp; Security Surveillance Cameras on 26th of July Corridor:</strong> Reviewing recordings from cameras overlooking the billboard site before and during the incident to detect any vehicles stopped suspiciously beneath the board or any individuals attempting to open the ground control cabinet or climb onto the screen structure.</li>
+    <li><strong>Physical Tampering Evidence in the Cabinet:</strong> Inspecting control cabinet locks, exposed USB and Ethernet ports, and verifying the absence of rogue devices connected to the board (such as Raspberry Pi devices or wireless broadcast devices).</li>
+  </ul>
+
+  <h3 class="subsection-title">4.5 Open-Source &amp; Social Media Evidence (OSINT &amp; Social Media)</h3>
+  <ul class="doc-list">
+    <li><strong>Original User-Generated Videos:</strong> Tracing the first accounts that posted the video on X, Facebook, and Telegram, and preserving original copies before deletion to extract metadata (EXIF/Metadata) and determine exact start and end times of the broadcast.</li>
+    <li><strong>Telegram Channels &amp; Hacking Forums:</strong> Archiving posts issued by channels that claimed to possess vulnerabilities in advertising screens (as noted by Ro'ya News Network) to cross-check timelines and technical methods without asserting the truth of their claims.</li>
+  </ul>
+
+  <!-- AXIS 5 -->
+  <div class="page-break"></div>
+  <h2 class="section-title section-title--first">Axis 5: Evidence Collection Plan and Preservation (Chain of Custody &amp; Hashing)</h2>
+  <p class="intro-p">
+    For digital evidence to be admissible before investigative authorities, the Public Prosecution, and competent courts, it must be collected according to a strict methodology ensuring non-alteration or digital contamination, based on the international standard ISO/IEC 27037 for the identification, collection, acquisition, and preservation of digital evidence.
+  </p>
+
+  <h3 class="subsection-title">5.1 Phases of the Incident Response and Forensic Evidence Collection Plan</h3>
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th style="width: 24%;">Phase</th>
+        <th style="width: 50%;">Detailed Execution Procedures</th>
+        <th style="width: 26%;">Tools &amp; Standards Used</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Immediate Response &amp; Containment</strong></td>
+        <td>
+          • Disconnect the screen from the internet (unplug the network cable or disconnect the 4G/5G antenna) to immediately stop unauthorized broadcast without abruptly shutting down the OS.<br />
+          • Secure the physical perimeter of the control cabinet and prevent any unauthorized technician from tampering with the device or deleting temporary files.
+        </td>
+        <td>Incident Response Protocol (NIST SP 800-61)</td>
+      </tr>
+      <tr>
+        <td><strong>2. Initial Scene Documentation</strong></td>
+        <td>
+          • Photograph the screen, control cabinet, cabling, Serial Numbers, and router indicator lights using high-resolution video and still photography before touching any cable.<br />
+          • Record actual local time and compare it against system clock time (System Clock Drift).
+        </td>
+        <td>Forensic documentation cameras, scene inspection forms</td>
+      </tr>
+      <tr>
+        <td><strong>3. Volatile Data Acquisition</strong></td>
+        <td>
+          • Capture a full RAM Dump from the Media Player before disconnecting electrical power.<br />
+          • Extract the list of active network connections and running processes.
+        </td>
+        <td>FTK Imager / Belkasoft RAM Capturer / LiME</td>
+      </tr>
+      <tr>
+        <td><strong>4. Forensic Disk Imaging</strong></td>
+        <td>
+          • Power down the device and remove storage units (SSD/HDD/SD Card).<br />
+          • Connect them via a Hardware Write Blocker to create a Bit-by-Bit forensic image in E01 or DD format.
+        </td>
+        <td>Tableau Write Blocker, FTK Imager, Guymager</td>
+      </tr>
+      <tr>
+        <td><strong>5. Cloud &amp; Log Acquisition</strong></td>
+        <td>
+          • Formally notify the international company to freeze and preserve all logs (Legal Hold) and export CMS logs, access logs, and a copy of the unauthorized file.<br />
+          • Obtain router and ISP logs.
+        </td>
+        <td>Official export APIs, digital authentication certificates</td>
+      </tr>
+      <tr>
+        <td><strong>6. Hashing &amp; Preservation</strong></td>
+        <td>
+          • Compute the cryptographic hash function (SHA-256) immediately upon creating each forensic image.<br />
+          • Place original storage media in Anti-static Bags sealed with wax or numbered seals and store them in the evidence vault.
+        </td>
+        <td>SHA-256 hashing (forensically approved instead of MD5/SHA-1)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3 class="subsection-title">5.2 Integrity Verification Mechanism Using Cryptographic Hashing</h3>
+  <p>
+    A Hash Function serves as the unique digital fingerprint of evidence; any change by even a single bit (1-bit) in the contents of a file or hard drive completely alters the Hash value, proving before the court that the evidence examined in the laboratory is identical to the evidence seized from the incident scene without any tampering.
+  </p>
+  <ul class="doc-list">
+    <li><strong>Approved Algorithm:</strong> SHA-256 is required as the primary standard due to its Collision Resistance; SHA-512 may be attached for reinforcement, while avoiding sole reliance on MD5 due to proven collision vulnerabilities.</li>
+    <li><strong>Mandatory Verification Checkpoints:</strong> The SHA-256 hash value is computed at three mandatory checkpoints: (1) at the moment of creating the forensic image at the incident scene, (2) upon receiving the evidence at the digital forensics laboratory, and (3) prior to commencing forensic analysis on the Working Copy.</li>
+  </ul>
+
+  <h3 class="subsection-title">5.3 Chain of Custody Form Template</h3>
+  <p class="intro-p">
+    Every digital evidence item is accompanied by a paper and electronic log documenting every transfer of the evidence from the moment of seizure until its presentation to justice, in accordance with the following standard template:
+  </p>
+
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th style="width: 34%;">Evidence Metadata</th>
+        <th style="width: 66%;">Value / Documentary Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Case / Report Number</strong></td>
+        <td>Investigation Report: 26th of July Corridor Billboard Hacking Incident — Giza (Date: 29/10/2026)</td>
+      </tr>
+      <tr>
+        <td><strong>Evidence Description &amp; Item Number</strong></td>
+        <td>Item No. (01): SSD storage unit of the 26th of July Corridor billboard media player — Model (...) — Serial No. (...)</td>
+      </tr>
+      <tr>
+        <td><strong>Seizure Date &amp; Time</strong></td>
+        <td>October 29, 2026 — 21:30 Cairo Time (UTC+2)</td>
+      </tr>
+      <tr>
+        <td><strong>Exact Seizure Location</strong></td>
+        <td>Ground control cabinet beneath the billboard — 26th of July Corridor toward 6th of October</td>
+      </tr>
+      <tr>
+        <td><strong>Seizing &amp; Acquiring Officer</strong></td>
+        <td>Name / Job Title / Competent Security or Technical Authority</td>
+      </tr>
+      <tr>
+        <td><strong>Hash Value (SHA-256 Hash)</strong></td>
+        <td><span class="mono">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span> (Illustrative example of documentation format)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th style="width: 17%;">Date &amp; Time</th>
+        <th style="width: 21%;">Delivered By (Name, Title &amp; Signature)</th>
+        <th style="width: 21%;">Received By (Name, Title &amp; Signature)</th>
+        <th style="width: 27%;">Purpose of Transfer / Action Taken</th>
+        <th style="width: 14%;" class="col-center">SHA-256 Match</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>29/10/2026 - 21:45</td>
+        <td>Field Examination Officer</td>
+        <td>Digital Evidence Custodian</td>
+        <td>Deposit and secure storage in the evidence vault</td>
+        <td class="col-center">Match (100%)</td>
+      </tr>
+      <tr>
+        <td>30/10/2026 - 09:00</td>
+        <td>Digital Evidence Custodian</td>
+        <td>Digital Forensics Engineer</td>
+        <td>Transfer item to forensic examination lab to create analysis copy</td>
+        <td class="col-center">Match (100%)</td>
+      </tr>
+      <tr>
+        <td>30/10/2026 - 14:30</td>
+        <td>Digital Forensics Engineer</td>
+        <td>Digital Evidence Custodian</td>
+        <td>Return original item after completing examination and extracting report</td>
+        <td class="col-center">Match (100%)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- AXIS 6 -->
+  <div class="page-break"></div>
+  <h2 class="section-title section-title--first">Axis 6: Documented Chronological Timeline of Events</h2>
+  <p class="intro-p">
+    The following table illustrates the precise chronological sequence of the incident's events based on timestamps published in official statements and documented press coverage:
+  </p>
+
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th style="width: 24%;">Date &amp; Time</th>
+        <th style="width: 50%;">Event / Development</th>
+        <th style="width: 26%;">Relevant Entity / Documented Source</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Thursday, October 29, 2026<br />(Daytime / Pre-evening hours)</td>
+        <td>Interruption of scheduled advertisements and appearance of pornographic video clips for a few seconds on an advertising billboard above the 26th of July Corridor (6th of October direction), simultaneously with the appearance of the exact same scenes on similar screens in several countries.</td>
+        <td>Field observation by passersby and motorists / Ministry of Interior Statement and Al Araby TV</td>
+      </tr>
+      <tr>
+        <td>Thursday, October 29, 2026<br />(Immediately after display)</td>
+        <td>Several passersby filmed the screen and published the clips across social media platforms (X and Facebook), triggering widespread outrage and debate regarding the security of public screens.</td>
+        <td>Social media platforms / Masrawy and Al Araby coverage</td>
+      </tr>
+      <tr>
+        <td>Thursday, October 29, 2026<br />(Early evening)</td>
+        <td>Detection of the incident by security monitoring units at the Ministry of Interior, and deployment of technical inspection teams belonging to the operating company and relevant authorities.</td>
+        <td>Egyptian Ministry of Interior / Operating Company</td>
+      </tr>
+      <tr>
+        <td>Thursday, October 29, 2026<br />(07:44 PM)</td>
+        <td>Issuance of an official clarification from the company responsible for operating the screen announcing the detection of an unauthorized breach by an unknown party, immediate shutdown of the screen as a precautionary measure, and a decision to temporarily halt all screens along the corridor.</td>
+        <td>Operating Company Statement (quoted via Masrawy and Afaq)</td>
+      </tr>
+      <tr>
+        <td>Thursday, October 29, 2026<br />(08:54 - 08:55 PM)</td>
+        <td>Issuance of the official statement of the Egyptian Ministry of Interior revealing that the screen belongs to an advertising company contracted with an international company whose website was breached, and confirming that legal and technical measures were taken.</td>
+        <td>Egyptian Ministry of Interior Statement (Masrawy and El-Shorouk)</td>
+      </tr>
+      <tr>
+        <td>Friday, October 30, 2026</td>
+        <td>Publication of extensive press reports (Al Araby, Al-Masry Lite, Naseem El-Shamal) discussing dimensions of the incident and comparing it with global screen-hacking incidents, while expressing reservations over Telegram channel claims.</td>
+        <td>Egyptian and Arab media outlets</td>
+      </tr>
+      <tr>
+        <td>Saturday, October 31, 2026</td>
+        <td>Extensive technical report by Al Arabiya channel on mechanisms of electronic billboard hacking and confirmation that official investigations remain ongoing without announcing vulnerability details yet.</td>
+        <td>Al Arabiya Net website</td>
+      </tr>
+      <tr>
+        <td>Sunday, November 1, 2026</td>
+        <td>Publication of a technical analysis by cybersecurity expert Eng. Aysam Salah El-Din warning of the risks of cloud-connected systems and recommending the installation of emergency Kill Switches.</td>
+        <td>Al-Masry Al-Youm newspaper</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- AXIS 7 -->
+  <div class="page-break"></div>
+  <h2 class="section-title section-title--first">Axis 7: Technical Analysis of Hypotheses and Possible Explanations for the Incident</h2>
+  <p class="intro-p">
+    Given that official authorities have not yet announced the final technical report on how the breach occurred, this axis presents three main technical explanations (two external breach hypotheses and one internal/operational error hypothesis), evaluating how well each hypothesis aligns with officially announced data.
+  </p>
+
+  <h3 class="subsection-title">Explanation 1 (Most Likely): Compromise of the International Company's Cloud Content Management Platform (Cloud CMS Breach)</h3>
+  <ul class="doc-list">
+    <li><strong>Technical Mechanism:</strong> An external attacker gained unauthorized access to the central control panel (Web CMS) or Application Programming Interface (API) of the international company contracted for broadcasting. This could occur via exploiting a web application vulnerability (such as unrestricted file upload or privilege escalation), or using stolen credentials of a system administrator (Compromised Credentials) in the absence of Multi-Factor Authentication (MFA).</li>
+    <li><strong>Alignment with Announced Evidence:</strong> Matches 100% with the Egyptian Ministry of Interior's statement, which explicitly stated that "the website of the international company on the internet was subjected to an electronic breach, and these clips were broadcast on the aforementioned advertising screen and similar screens across several countries at the exact same time." Cross-border simultaneous broadcasting cannot be explained except through control over the central cloud distribution point.</li>
+    <li><strong>Expected Evidence to Prove Hypothesis:</strong> Suspicious login logs from an external IP address on the international company's portal, immediate push commands (Push Commands) sent to all connected screens, and presence of the unauthorized video file on the international CDN server.</li>
+  </ul>
+
+  <h3 class="subsection-title">Explanation 2: Compromise of Remote Access Channels to Media Players (Exposed Remote Access / RMM Attack)</h3>
+  <ul class="doc-list">
+    <li><strong>Technical Mechanism:</strong> Many advertising networks rely on installing remote management and control software (such as TeamViewer, AnyDesk, or RDP protocol) on the industrial computers operating the screens to facilitate maintenance. If the international company's remote management platform account is compromised, or if ports are exposed on the public internet (via search engines such as Shodan) with weak or default passwords, an attacker can take over player sessions and play any video clip directly.</li>
+    <li><strong>Alignment with Announced Evidence:</strong> Aligns with the possibility of targeting multiple screens belonging to the international company simultaneously if they are all linked to a single compromised remote management account, and also aligns with the technical warnings published by Al Arabiya and Al-Masry Lite regarding the danger of unsecured remote access.</li>
+    <li><strong>Expected Evidence to Prove Hypothesis:</strong> Inbound connection logs in the remote control software (RMM Logs) on the media player device in Giza at the time of the incident, and a recent creation timestamp for the video file in the local downloads folder.</li>
+  </ul>
+
+  <h3 class="subsection-title">Explanation 3: Internal Operational Error or Privilege Misuse (Operational Error / Insider Misuse)</h3>
+  <ul class="doc-list">
+    <li><strong>Technical Mechanism:</strong> This scenario involves an authorized operator or technician accessing the international company's central broadcast system and inadvertently playing inappropriate personal content by mistake (for example, via screen sharing or uploading a wrong file to the active playlist instead of a test environment), or a disgruntled employee (Malicious Insider) possessing broadcast privileges intentionally publishing the content to harm the company's reputation.</li>
+    <li><strong>Alignment with Announced Evidence:</strong> Although the Ministry of Interior's statement attributed the incident to an "electronic breach of the international company's website," digital forensics requires not ruling out operational error or insider threat in initial stages; because the use of valid credentials by an authorized employee may appear superficially as unusual activity prior to tracing the connection source and verifying the actor's identity.</li>
+    <li><strong>Expected Evidence to Prove Hypothesis:</strong> Match of the IP address and Device Fingerprint that executed the broadcast command with a workstation belonging to an employee or contractor of the international company, with no indicators of external breach or server vulnerabilities.</li>
+  </ul>
+
+  <!-- AXIS 8 -->
+  <div class="page-break"></div>
+  <h2 class="section-title section-title--first">Axis 8: Security Recommendations and Governance Controls to Prevent Recurrence</h2>
+  <p class="intro-p">
+    The 26th of July Corridor billboard hacking incident highlights that digital billboards are no longer merely advertising tools, but have become part of the public sphere whose compromise may impact societal peace and traffic safety. Based on the technical analysis and cybersecurity experts' recommendations, implementing the following suite of controls is recommended:
+  </p>
+
+  <h3 class="subsection-title">8.1 Immediate Technical Controls</h3>
+  <ul class="doc-list">
+    <li><strong>Installation of Emergency Kill Switches (Hardware/Remote Kill Switch):</strong> Equipping every advertising screen with an electrical disconnect unit or an independent signal cut-off (Out-of-Band Kill Switch) operating via an isolated communication channel (such as encrypted SMS messages), enabling the operations room to turn off the screen in less than 5 seconds upon detecting any unauthorized content, without waiting for a response from the compromised content management system.</li>
+    <li><strong>Enforcing Multi-Factor Authentication (MFA) and Identity Governance:</strong> Requiring all administrator and operator accounts on broadcast platforms to enable Multi-Factor Authentication, and applying the Principle of Least Privilege so that no individual account holds comprehensive immediate broadcast authority without Dual Authorization.</li>
+    <li><strong>Network Isolation and Closing Exposed Ports:</strong> Preventing direct exposure of field media players and routers to the public internet, and connecting them exclusively via encrypted Site-to-Site VPNs with IP Whitelisting and restriction of remote control protocols.</li>
+    <li><strong>Content Integrity &amp; Whitelisting:</strong> Implementing a digital signature mechanism for approved video files (Signed Media Packages) so that the field media player rejects playing any video file that does not carry an encrypted signature from the advertising oversight committee.</li>
+  </ul>
+
+  <h3 class="subsection-title">8.2 Regulatory and Governance Controls</h3>
+  <ul class="doc-list">
+    <li><strong>Prior Cyber Licensing for Advertising Companies:</strong> Requiring companies operating digital billboards to obtain security accreditation certification and pass periodic Penetration Testing as a condition for granting or renewing billboard licenses on roads and major corridors.</li>
+    <li><strong>Incident Response Plans and Immediate Coordination:</strong> Requiring operating companies to provide a 24/7 hotline (SOC 24/7) and link immediate reporting mechanisms with competent security authorities and the Egyptian Computer Emergency Readiness Team (EG-CERT).</li>
+  </ul>
+
+  <h3 class="subsection-title">Conclusion</h3>
+  <p>
+    The 26th of July Corridor billboard hacking incident on October 29, 2026 demonstrates that Digital Supply Chain Security represents the first line of defense for protecting the public sphere; a breach of a contracted international company's platform had an immediate and direct impact on a vital road in Giza and several other countries. Applying sound digital forensics procedures—starting from immediate containment, preserving chain of custody, and using SHA-256 cryptographic hashing—ensures reaching the perpetrators and presenting decisive evidence to justice, while preventive controls such as emergency kill switches and content signing remain the true safeguard to prevent the recurrence of such incidents in the future.
+  </p>
+
+</body>
+</html>
